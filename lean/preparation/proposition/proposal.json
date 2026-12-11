@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 5$, determine the supremum of the algebraic connectivity of the path $P_n$ among all positive edge conductances $c=(c_1,\\ldots,c_{n-1})$ satisfying $R(c)=R_0$. Determine whether the optimum is attained and identify all conductance assignments that attain it.",
+      "id": "path-size",
+      "lean_fragment": "  ∀ m : ℕ, 4 ≤ m →\n    let pairsAcross : ℕ → ℝ := fun k => (k : ℝ) * ((m : ℝ) + 1 - (k : ℝ))\n    let cut : ℕ → ℝ := fun k => Real.sqrt (pairsAcross k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $P_n$ are ordered along the path, and $c_i>0$ is the conductance of the edge from vertex $i$ to vertex $i+1$. Let $R(c)$ be the sum of the effective resistances over all unordered pairs of distinct vertices. Each edge lies between $i(n-i)$ such pairs, and the resistances of the edges along a path add. Consequently,\n$$\nR(c)=\\sum_{i=1}^{n-1}\\frac{i(n-i)}{c_i},\n\\qquad R_0=R(1,\\ldots,1)=\\sum_{i=1}^{n-1}i(n-i).\n$$",
+      "id": "resistance-and-feasibility",
+      "lean_fragment": "    let pairsAcross : ℕ → ℝ := fun k => (k : ℝ) * ((m : ℝ) + 1 - (k : ℝ))\n    let cut : ℕ → ℝ := fun k => Real.sqrt (pairsAcross k)\n    let difference : Fin (m + 1) → ℝ :=\n      fun v => cut (v.val + 1) - cut v.val\n    let totalResistance : (Fin m → ℝ) → ℝ :=\n      fun c => Finset.univ.sum (fun i : Fin m => pairsAcross (i.val + 1) / c i)\n    let unitResistance : ℝ := totalResistance (fun _ => 1)\n    let feasible : (Fin m → ℝ) → Prop :=\n      fun c => (∀ i, 0 < c i) ∧ totalResistance c = unitResistance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The algebraic connectivity $\\lambda_2(c)$ is the second-smallest eigenvalue of the weighted Laplacian. Equivalently,\n$$\n\\lambda_2(c)=\\min_{\\substack{x\\in\\mathbb R^n\\\\ \\sum_{j=1}^{n}x_j=0\\\\ \\sum_{j=1}^{n}x_j^2=1}}\n\\sum_{i=1}^{n-1}c_i(x_i-x_{i+1})^2 .\n$$",
+      "id": "connectivity",
+      "lean_fragment": "    let algebraicConnectivity : (Fin m → ℝ) → ℝ :=\n      fun c => sInf {a : ℝ | ∃ x : Fin (m + 1) → ℝ,\n        Finset.univ.sum x = 0 ∧\n        Finset.univ.sum (fun v => (x v) ^ 2) = 1 ∧\n        a = Finset.univ.sum (fun i : Fin m => c i * (x i.castSucc - x i.succ) ^ 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states the explicit answer. Set $s_i=\\sqrt{i(n-i)}$ for $0\\le i\\le n$ and define\n$$\nM_n=\\frac{\\sum_{j=1}^{n}(s_j-s_{j-1})^2}{R_0},\n\\qquad\nc_i^*=\\frac{M_n s_i}{2s_i-s_{i-1}-s_{i+1}}\n\\quad (1\\le i<n).\n$$",
+      "id": "explicit-value",
+      "lean_fragment": "    let pairsAcross : ℕ → ℝ := fun k => (k : ℝ) * ((m : ℝ) + 1 - (k : ℝ))\n    let cut : ℕ → ℝ := fun k => Real.sqrt (pairsAcross k)\n    let difference : Fin (m + 1) → ℝ :=\n      fun v => cut (v.val + 1) - cut v.val\n    let totalResistance : (Fin m → ℝ) → ℝ :=\n      fun c => Finset.univ.sum (fun i : Fin m => pairsAcross (i.val + 1) / c i)\n    let unitResistance : ℝ := totalResistance (fun _ => 1)\n    let feasible : (Fin m → ℝ) → Prop :=\n      fun c => (∀ i, 0 < c i) ∧ totalResistance c = unitResistance\n    let algebraicConnectivity : (Fin m → ℝ) → ℝ :=\n      fun c => sInf {a : ℝ | ∃ x : Fin (m + 1) → ℝ,\n        Finset.univ.sum x = 0 ∧\n        Finset.univ.sum (fun v => (x v) ^ 2) = 1 ∧\n        a = Finset.univ.sum (fun i : Fin m => c i * (x i.castSucc - x i.succ) ^ 2)}\n    let optimum : ℝ :=\n      Finset.univ.sum (fun v => (difference v) ^ 2) / unitResistance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states the explicit answer. Set $s_i=\\sqrt{i(n-i)}$ for $0\\le i\\le n$ and define\n$$\nM_n=\\frac{\\sum_{j=1}^{n}(s_j-s_{j-1})^2}{R_0},\n\\qquad\nc_i^*=\\frac{M_n s_i}{2s_i-s_{i-1}-s_{i+1}}\n\\quad (1\\le i<n).\n$$",
+      "id": "explicit-conductances",
+      "lean_fragment": "    let optimum : ℝ :=\n      Finset.univ.sum (fun v => (difference v) ^ 2) / unitResistance\n    let optimizer : Fin m → ℝ :=\n      fun i => optimum * cut (i.val + 1) / (difference i.castSucc - difference i.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $c^*$ is positive and feasible, that $\\lambda_2(c^*)=M_n$, and that every feasible $c$ satisfies $\\lambda_2(c)\\le M_n$, with equality if and only if $c=c^*$.",
+      "id": "feasibility-and-attainment",
+      "lean_fragment": "    feasible optimizer ∧\n      algebraicConnectivity optimizer = optimum ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $c^*$ is positive and feasible, that $\\lambda_2(c^*)=M_n$, and that every feasible $c$ satisfies $\\lambda_2(c)\\le M_n$, with equality if and only if $c=c^*$.",
+      "id": "bound-and-uniqueness",
+      "lean_fragment": "      ∀ c : Fin m → ℝ, feasible c →\n        algebraicConnectivity c ≤ optimum ∧\n          (algebraicConnectivity c = optimum ↔ c = optimizer)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a52746a06240693e43c6b3a0902394b630ed6b56",
+  "reading": {
+    "en": {
+      "contribution": "The candidate formula gives a value and edge conductances for each path with at least five vertices. The target requires feasibility, attainment, a sharp upper bound and a complete characterization of equality.",
+      "credit": "Alonso Cruz Ortega and Federico Menéndez-Conde posed the optimization and treated paths with three and four vertices. The candidate formula for larger paths comes from an independent derivation.",
+      "motivation": "How large can the algebraic connectivity of a path be when its total effective resistance is fixed to the value obtained by putting unit conductance on every edge?",
+      "statement": "For every integer $n\\ge 5$, determine the supremum of the algebraic connectivity of the path $P_n$ among all positive edge conductances $c=(c_1,\\ldots,c_{n-1})$ satisfying $R(c)=R_0$. Determine whether the optimum is attained and identify all conductance assignments that attain it.\n\nThe Lean target states the explicit answer. Set $s_i=\\sqrt{i(n-i)}$ for $0\\le i\\le n$ and define\n$$\nM_n=\\frac{\\sum_{j=1}^{n}(s_j-s_{j-1})^2}{R_0},\n\\qquad\nc_i^*=\\frac{M_n s_i}{2s_i-s_{i-1}-s_{i+1}}\n\\quad (1\\le i<n).\n$$\n\nProve that $c^*$ is positive and feasible, that $\\lambda_2(c^*)=M_n$, and that every feasible $c$ satisfies $\\lambda_2(c)\\le M_n$, with equality if and only if $c=c^*$.",
+      "title": "Maximal algebraic connectivity of paths with fixed total effective resistance"
+    },
+    "zh": {
+      "contribution": "目标为至少有五个顶点的路径给出显式最优值和电导公式，要求证明该电导可行且达到最优值，并给出尖锐上界及全部取等情形。",
+      "credit": "Alonso Cruz Ortega 与 Federico Menéndez-Conde 提出了这一优化问题并处理三顶点和四顶点路径。更长路径的候选公式来自独立推导。",
+      "motivation": "当一条路径的总有效电阻固定为各边电导均为一时的总有效电阻，代数连通度最大可以达到多少？",
+      "statement": "对每个整数 $n\\ge 5$，在满足 $R(c)=R_0$ 的所有正边电导 $c=(c_1,\\ldots,c_{n-1})$ 中，求路径 $P_n$ 的代数连通度的上确界。判定最优值是否达到，并确定所有达到最优值的电导分配。\n\nLean 目标给出显式答案。对 $0\\le i\\le n$，记 $s_i=\\sqrt{i(n-i)}$，并定义\n$$\nM_n=\\frac{\\sum_{j=1}^{n}(s_j-s_{j-1})^2}{R_0},\n\\qquad\nc_i^*=\\frac{M_n s_i}{2s_i-s_{i-1}-s_{i+1}}\n\\quad (1\\le i<n).\n$$\n\n证明 $c^*$ 的各项均为正且满足电阻约束，$\\lambda_2(c^*)=M_n$，并且每组可行电导 $c$ 都满足 $\\lambda_2(c)\\le M_n$，等号成立当且仅当 $c=c^*$。",
+      "title": "固定总有效电阻时路径的最大代数连通度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030711-F74C-MaximalPathConnectivityWithFixedEffectiveResistance",
+  "review_scope": {
+    "boundary_cases": "The first included path has five vertices and four edges. The outer cut values are zero and the interior cut values and optimizer denominators are strictly positive.",
+    "correspondence": {
+      "conclusion": "The displayed conductances are feasible and attain the displayed value. The value bounds every feasible competitor and equality characterizes the given conductances.",
+      "correspondence": "The Lean edge count is one less than the number of vertices. The zero-based Lean edge index is one less than the mathematical edge number, and the endpoint embeddings select adjacent vertices.",
+      "definitions": "The path series resistance is a cut-weighted reciprocal sum. The algebraic connectivity is the minimum of weighted path energy on real zero-sum unit vertex vectors.",
+      "hypotheses": "Each path has at least five vertices. Competitors assign strictly positive real conductances and have the total effective resistance of the unit-conductance path.",
+      "reviewer": "site-review-bBSCSVJKPoAFHy1Ba5FZ-7KjUrCCqEIHtlveewtH2Iw",
+      "scope": "This is the quantitative general-path subquestion in the first arXiv version. The conjecture about invariant weights on all connected graphs has a separate problem number and a separate formal refutation.",
+      "source_statement": "The introduction on page two asks for maximizing edge weights at fixed total effective resistance and identifies a gap for general paths. Equation three on page seven specifies the unit-conductance reference."
+    },
+    "dependencies": "The series law and unordered-pair count justify the cut sum. The Laplacian quadratic form and Rayleigh principle justify the connectivity functional. Lean imports Mathlib.",
+    "domains": "The vertex count is an integer at least five. The ordered vertices and their consecutive edges have finite index types, and the vector coordinates and conductances are real.",
+    "nonvacuity": "The all-ones conductance vector is feasible. A properly normalized vector with two opposite nonzero coordinates shows the zero-sum unit sphere is nonempty.",
+    "preparer": "site-publication-a52746a06240693e43c6b3a0902394b630ed6b56",
+    "reviewer": "site-review-bBSCSVJKPoAFHy1Ba5FZ-7KjUrCCqEIHtlveewtH2Iw",
+    "source_sha256": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994",
+    "target_digest": "ce7219bbc13f1e139898c4117b0878677521ce6a2a29d079da6e0ef3da3fec91"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alonso Cruz Ortega",
+      "Federico Menéndez-Conde"
+    ],
+    "locator": "Final paragraph of the introduction on page two, and equation (3) and Corollary 4.4 on page seven of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Cruz Ortega and Menéndez-Conde posed the optimization and worked out paths with three and four vertices. The explicit formula for general paths is supplied by an independent derivation.",
+    "revision": "a52746a06240693e43c6b3a0902394b630ed6b56",
+    "sha256": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994"
+  },
+  "source_digest": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994",
+  "sources": {
+    "README.md": {
+      "sha256": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 4 ≤ m →\n    let pairsAcross : ℕ → ℝ := fun k => (k : ℝ) * ((m : ℝ) + 1 - (k : ℝ))\n    let cut : ℕ → ℝ := fun k => Real.sqrt (pairsAcross k)\n    let difference : Fin (m + 1) → ℝ :=\n      fun v => cut (v.val + 1) - cut v.val\n    let totalResistance : (Fin m → ℝ) → ℝ :=\n      fun c => Finset.univ.sum (fun i : Fin m => pairsAcross (i.val + 1) / c i)\n    let unitResistance : ℝ := totalResistance (fun _ => 1)\n    let feasible : (Fin m → ℝ) → Prop :=\n      fun c => (∀ i, 0 < c i) ∧ totalResistance c = unitResistance\n    let algebraicConnectivity : (Fin m → ℝ) → ℝ :=\n      fun c => sInf {a : ℝ | ∃ x : Fin (m + 1) → ℝ,\n        Finset.univ.sum x = 0 ∧\n        Finset.univ.sum (fun v => (x v) ^ 2) = 1 ∧\n        a = Finset.univ.sum (fun i : Fin m => c i * (x i.castSucc - x i.succ) ^ 2)}\n    let optimum : ℝ :=\n      Finset.univ.sum (fun v => (difference v) ^ 2) / unitResistance\n    let optimizer : Fin m → ℝ :=\n      fun i => optimum * cut (i.val + 1) / (difference i.castSucc - difference i.succ)\n    feasible optimizer ∧\n      algebraicConnectivity optimizer = optimum ∧\n      ∀ c : Fin m → ℝ, feasible c →\n        algebraicConnectivity c ≤ optimum ∧\n          (algebraicConnectivity c = optimum ↔ c = optimizer)\n",
+    "state": "preparing",
+    "target_digest": "ce7219bbc13f1e139898c4117b0878677521ce6a2a29d079da6e0ef3da3fec91"
+  },
+  "target_id": "proposition"
+}
