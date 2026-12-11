@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030711-F74C-MaximalPathConnectivityWithFixedEffectiveResistance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 5$, determine the supremum of the algebraic connectivity of the path $P_n$ among all positive edge conductances $c=(c_1,\\ldots,c_{n-1})$ satisfying $R(c)=R_0$. Determine whether the optimum is attained and identify all conductance assignments that attain it.\n\nThe Lean target states the explicit answer. Set $s_i=\\sqrt{i(n-i)}$ for $0\\le i\\le n$ and define\n$$\nM_n=\\frac{\\sum_{j=1}^{n}(s_j-s_{j-1})^2}{R_0},\n\\qquad\nc_i^*=\\frac{M_n s_i}{2s_i-s_{i-1}-s_{i+1}}\n\\quad (1\\le i<n).\n$$\n\nProve that $c^*$ is positive and feasible, that $\\lambda_2(c^*)=M_n$, and that every feasible $c$ satisfies $\\lambda_2(c)\\le M_n$, with equality if and only if $c=c^*$.",
+          "title": "Maximal algebraic connectivity of paths with fixed total effective resistance",
+          "value": "This determines the sharp algebraic connectivity at the unweighted total resistance for every path with at least five vertices and gives the unique positive conductance assignment realizing it."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 5$，在满足 $R(c)=R_0$ 的所有正边电导 $c=(c_1,\\ldots,c_{n-1})$ 中，求路径 $P_n$ 的代数连通度的上确界。判定最优值是否达到，并确定所有达到最优值的电导分配。\n\nLean 目标给出显式答案。对 $0\\le i\\le n$，记 $s_i=\\sqrt{i(n-i)}$，并定义\n$$\nM_n=\\frac{\\sum_{j=1}^{n}(s_j-s_{j-1})^2}{R_0},\n\\qquad\nc_i^*=\\frac{M_n s_i}{2s_i-s_{i-1}-s_{i+1}}\n\\quad (1\\le i<n).\n$$\n\n证明 $c^*$ 的各项均为正且满足电阻约束，$\\lambda_2(c^*)=M_n$，并且每组可行电导 $c$ 都满足 $\\lambda_2(c)\\le M_n$，等号成立当且仅当 $c=c^*$。",
+          "title": "固定总有效电阻时路径的最大代数连通度",
+          "value": "本题确定至少有五个顶点的每条路径在单位边权总电阻约束下的最优代数连通度，并给出达到最优值的唯一正电导分配。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alonso Cruz Ortega",
+          "Federico Menéndez-Conde"
+        ],
+        "locator": "Final paragraph of the introduction on page two, and equation (3) and Corollary 4.4 on page seven of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Cruz Ortega and Menéndez-Conde posed the optimization and worked out paths with three and four vertices. The explicit formula for general paths is supplied by an independent derivation.",
+        "revision": "a52746a06240693e43c6b3a0902394b630ed6b56",
+        "sha256": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994"
+      },
+      "state": "preparing",
+      "target_digest": "ce7219bbc13f1e139898c4117b0878677521ce6a2a29d079da6e0ef3da3fec91"
+    }
+  }
 }
