@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four edges yields the first included case of five vertices. The three- and four-vertex cases treated in the article lie outside the range.",
+      "clause": "path-size",
+      "conclusion": "The normalized optimization and conductance characterization must hold at every size in the stated range.",
+      "definitions": "An ordered path has one more vertex than edge. The edges connect consecutive vertices in the path order.",
+      "dependencies": "Section two on page three defines the ordered path. The scope of the restriction is determined by the introduction and the two small cases in section five.",
+      "hypotheses": "The lower bound is the only size restriction. The text imposes no parity condition and no symmetry assumption.",
+      "nonvacuity": "There is an ordered path at every admissible size, and the all-ones conductance vector is always feasible.",
+      "quantifiers": "The universal quantifier takes every natural edge count starting at four, equivalently every integer vertex count starting at five.",
+      "scope_and_credit": "In the final paragraph of the introduction, the authors identify general paths as the unresolved range of the fixed-resistance optimization. The five-vertex cutoff isolates the remaining sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last edges each separate one vertex from all the rest. The two outer cuts with no crossing pairs are excluded from the resistance sum.",
+      "clause": "resistance-and-feasibility",
+      "conclusion": "The weighted reciprocal sum gives total effective resistance. Feasibility requires its equality to the all-ones reference, together with pointwise positivity.",
+      "definitions": "Definition 4.2 counts unordered pairs. Corollary 4.4 sums reciprocal conductances along each pair’s path segment. The number of pairs crossing each edge is the product of the two cut sizes.",
+      "dependencies": "The path series law and the unordered-pair count give the cut formula. Equation three on page seven supplies the unit reference.",
+      "hypotheses": "Cuts at the edges leave two nonempty vertex sets, and strictly positive conductances give finite positive reciprocals.",
+      "nonvacuity": "The all-ones assignment satisfies the resistance equality by definition. Every interior cut count is positive, so the reference total is strictly positive.",
+      "quantifiers": "At every size a real conductance is assigned to each edge and positivity is required at every edge.",
+      "scope_and_credit": "The authors give the definition of total resistance and state the unweighted normalization. The cut sum is its equivalent specialized form for paths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint vertices enter the norm and zero-sum conditions. The energy includes exactly the consecutive edges without wraparound.",
+      "clause": "connectivity",
+      "conclusion": "The continuous energy attains its minimum on the nonempty compact zero-sum unit sphere. The Lean infimum is thus the second-smallest eigenvalue.",
+      "definitions": "The path Laplacian energy sums conductance times squared differences of adjacent coordinates. The Lean endpoint embeddings select the required adjacent vertices.",
+      "dependencies": "Pages three and four give the quadratic form and Rayleigh principle. Homogeneity of the Rayleigh quotient allows restriction to the unit sphere.",
+      "hypotheses": "Strict positivity on the connected path makes constant vectors the full kernel, and their orthogonal complement is the space of zero-sum vectors.",
+      "nonvacuity": "A vector with opposite nonzero entries at two vertices and zeros elsewhere gives a point on the sphere after normalization.",
+      "quantifiers": "For each conductance assignment the infimum ranges over energies of all real vertex vectors with zero sum and unit squared norm.",
+      "scope_and_credit": "The formal variational quantity is the paper’s algebraic connectivity for the same weighted path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two outer cut values vanish. The first difference is the first interior cut value and the last difference is the negative of the last interior cut value.",
+      "clause": "explicit-value",
+      "conclusion": "The candidate value is the sum of the squares of all successive cut differences divided by the unit resistance, with every vertex contributing one difference.",
+      "definitions": "Each cut value is the square root of the cut size product. The first difference subtracts the preceding cut value.",
+      "dependencies": "Lean uses real arithmetic and the square root function. The positivity of the normalization follows from the interior cut counts.",
+      "hypotheses": "All the sampled cut products are nonnegative. The reference resistance is strictly positive.",
+      "nonvacuity": "The first interior cut value is positive, giving a positive squared sum and hence a positive candidate optimum.",
+      "quantifiers": "The cut index includes every integer from zero to the full vertex count. The differences range over all vertices at each admissible size.",
+      "scope_and_credit": "The explicit value belongs to the independent mathematical derivation for the range left open in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either end edge the denominator uses the neighboring outer cut value of zero. The optimizer has no coordinate for the outer cuts themselves.",
+      "clause": "explicit-conductances",
+      "conclusion": "The formula multiplies the candidate optimum by the interior cut value and divides by the difference of the two successive first differences in the displayed order.",
+      "definitions": "The difference of the first differences at the two successive vertices is twice the interior cut value minus its two neighbors.",
+      "dependencies": "The two Lean vertex embeddings supply the correct first differences in order. Strict concavity follows by composing the strictly concave cut product with the increasing concave square root.",
+      "hypotheses": "Strict concavity of the square root of the cut product makes the central denominator positive at every interior edge.",
+      "nonvacuity": "Both the numerator and denominator are strictly positive at each edge, so the formula specifies a positive real vector.",
+      "quantifiers": "The formula assigns one real value at each interior edge for every path size in the target.",
+      "scope_and_credit": "The explicit conductance vector comes from the independent derivation and forms part of the answer proposition to be checked.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate’s end conductances contribute to the resistance and must also be positive. The assertion includes the first path size of five vertices.",
+      "clause": "feasibility-and-attainment",
+      "conclusion": "The target asserts both candidate feasibility and equality of its connectivity with the given value. Together with the upper bound, this establishes attainment.",
+      "definitions": "Feasibility means strict positivity at every edge and equality of the total resistance to the all-ones reference. Connectivity is the same variational functional.",
+      "dependencies": "The feasibility and equality obligations refer to the exact cut-sum and variational definitions already specified in the target.",
+      "hypotheses": "The candidate must be proved feasible as a conclusion, including its positive conductances and reference-level total resistance.",
+      "nonvacuity": "The all-ones vector witnesses a nonempty feasible set independently of the candidate. The candidate supplies the required witness for attainment.",
+      "quantifiers": "Both obligations concern the same explicitly defined conductance vector at every size in the target range.",
+      "scope_and_credit": "The authors ask for maximizing weights. Feasibility and attainment of the explicit candidate answer that part of the general-path question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero conductances are excluded. The assertion describes attainment in the feasible set and includes the case of five vertices.",
+      "clause": "bound-and-uniqueness",
+      "conclusion": "Connectivity is at most the displayed value, and equality holds if and only if the whole competitor equals the specified vector. Both directions of that equivalence are present.",
+      "definitions": "The bound compares the same variational connectivity for every competitor. Conductance equality is equality of the full real-valued edge function.",
+      "dependencies": "The explicit sharp value, attainment and both directions of the equality test encode the complete optimization. The fixed team refutation applies to a separate conjecture.",
+      "hypotheses": "Each competitor has positive conductances and the same total resistance. No invariance condition is imposed.",
+      "nonvacuity": "The independent attainment conjunct shows that the set of equality cases consists of the actual feasible candidate and hence has exactly one member.",
+      "quantifiers": "Every feasible real edge vector is quantified for each admissible size, including asymmetric vectors.",
+      "scope_and_credit": "The optimization is due to the original authors. Its complete quantitative form for the larger paths uses the independent formula and proof of uniqueness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9302249c6dfc4a7b22ec526f1554777b771e2f82e26064dd769dcf05950ac270",
+  "repository": "lean4human/L4H-20261211-030711-F74C-MaximalPathConnectivityWithFixedEffectiveResistance",
+  "reviewer_operation": "site-review-bBSCSVJKPoAFHy1Ba5FZ-7KjUrCCqEIHtlveewtH2Iw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph of the introduction poses the fixed-resistance optimization and identifies the general-path gap. Equation three supplies the normalization, section two defines the weighted paths, section three gives the Rayleigh characterization, and Definition 4.2 with Corollary 4.4 gives the total series resistance. The seven clauses account for the frozen question and every obligation of its answer proposition, including the explicit value and weights, positivity, normalization, attainment, the universal upper bound and the complete equality characterization. The paper is credited with the question and its small-path cases. The formulas for the remaining sizes come from an independent derivation. The all-graphs symmetry conjecture is a separate question.",
+  "source_digest": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994",
+  "target_id": "proposition"
+}

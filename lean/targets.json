@@ -24,6 +24,30 @@
           "value": "本题确定至少有五个顶点的每条路径在单位边权总电阻约束下的最优代数连通度，并给出达到最优值的唯一正电导分配。"
         }
       },
+      "review": {
+        "boundary_cases": "The first included path has five vertices and four edges. The outer cut values are zero and the interior cut values and optimizer denominators are strictly positive.",
+        "correspondence": {
+          "conclusion": "The displayed conductances are feasible and attain the displayed value. The value bounds every feasible competitor and equality characterizes the given conductances.",
+          "correspondence": "The Lean edge count is one less than the number of vertices. The zero-based Lean edge index is one less than the mathematical edge number, and the endpoint embeddings select adjacent vertices.",
+          "definitions": "The path series resistance is a cut-weighted reciprocal sum. The algebraic connectivity is the minimum of weighted path energy on real zero-sum unit vertex vectors.",
+          "hypotheses": "Each path has at least five vertices. Competitors assign strictly positive real conductances and have the total effective resistance of the unit-conductance path.",
+          "reviewer": "site-review-bBSCSVJKPoAFHy1Ba5FZ-7KjUrCCqEIHtlveewtH2Iw",
+          "scope": "This is the quantitative general-path subquestion in the first arXiv version. The conjecture about invariant weights on all connected graphs has a separate problem number and a separate formal refutation.",
+          "source_statement": "The introduction on page two asks for maximizing edge weights at fixed total effective resistance and identifies a gap for general paths. Equation three on page seven specifies the unit-conductance reference."
+        },
+        "dependencies": "The series law and unordered-pair count justify the cut sum. The Laplacian quadratic form and Rayleigh principle justify the connectivity functional. Lean imports Mathlib.",
+        "domains": "The vertex count is an integer at least five. The ordered vertices and their consecutive edges have finite index types, and the vector coordinates and conductances are real.",
+        "evidence": {
+          "audit_sha256": "048362563f25d4439a885b7e253f0376c703637d9b764c57caae9f1590445d50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9302249c6dfc4a7b22ec526f1554777b771e2f82e26064dd769dcf05950ac270"
+        },
+        "nonvacuity": "The all-ones conductance vector is feasible. A properly normalized vector with two opposite nonzero coordinates shows the zero-sum unit sphere is nonempty.",
+        "preparer": "site-publication-a52746a06240693e43c6b3a0902394b630ed6b56",
+        "reviewer": "site-review-bBSCSVJKPoAFHy1Ba5FZ-7KjUrCCqEIHtlveewtH2Iw",
+        "source_sha256": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994",
+        "target_digest": "ce7219bbc13f1e139898c4117b0878677521ce6a2a29d079da6e0ef3da3fec91"
+      },
       "source": {
         "authors": [
           "Alonso Cruz Ortega",
@@ -35,7 +59,7 @@
         "revision": "a52746a06240693e43c6b3a0902394b630ed6b56",
         "sha256": "adcac96a5dcb6afb127b5d61026ccb3f9c52c11df742cd5ab6b24f663bf31994"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce7219bbc13f1e139898c4117b0878677521ce6a2a29d079da6e0ef3da3fec91"
     }
   }
